@@ -1,7 +1,7 @@
 {
   "name": "ritual-agent-defense",
   "displayName": "Ritual Agent Defense",
-  "description": "Unified AI Agent Runtime Defense, Kernel Sandboxing, Database Guardrails & Context Optimizer for Cursor, VS Code, and Windsurf",
+  "description": "AI agent runtime defense, secret redaction, SQL guardrails & context optimizer for Cursor/Windsurf.",
   "version": "0.3.0",
   "publisher": "ritualdev-lab",
   "repository": {
@@ -22,15 +22,18 @@
   "keywords": [
     "ai",
     "agent",
+    "ai-agent-security",
     "cursor",
+    "windsurf",
+    "claude-code",
     "mcp",
     "agentshield",
     "dbshield",
     "skillprism",
     "devshelf",
+    "poly",
     "guardrails",
-    "sandbox",
-    "windsurf"
+    "sandbox"
   ],
   "icon": "media/icon.png",
   "engines": {

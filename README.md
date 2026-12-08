@@ -145,7 +145,7 @@ code --install-extension ritual-agent-defense-0.1.0.vsix
 
 ---
 
-## ⚙️ Extension Settings
+## ⚙️ Configuration & Extension Settings
 
 | Setting | Default | Description |
 |---|---|---|
