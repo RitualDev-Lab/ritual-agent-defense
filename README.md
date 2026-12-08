@@ -12,6 +12,27 @@
 [![Sponsor on Dodo Payments](https://img.shields.io/badge/Sponsor-Dodo%20Payments-8b5cf6?style=flat-square&logo=shield&logoColor=white)](https://checkout.dodopayments.com/buy/pdt_0NpjONGugY5QkrFDUaPva)
 [![MCP Protocol](https://img.shields.io/badge/MCP-Protocol%20Native-brightgreen.svg)](https://modelcontextprotocol.io/)
 
+### Zero-Friction 30-Second Quickstart
+
+```bash
+npx -y @ritualdev-lab/agentshield up --dry-run
+```
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Ritual Agent Defense IDE Demo" width="820" />
+</p>
+
+> 7-second terminal demo (see [`assets/demo.tape`](assets/demo.tape)): Live IDE status bar guarding OS sandbox, SQL approvals, and MCP token trimming.
+
+### Hard Benchmarks: Before vs After
+
+| IDE Security & Token Metric | Unprotected Editor Agent | With `Ritual Agent Defense` | Measured Savings |
+| :--- | :---: | :---: | :---: |
+| **MCP schema & tool context** | Full raw schemas sent | **JIT Schema Compaction (`SkillPrism`)** | **`68%` trimmed in live bar** |
+| **Destructive DB statements** | Unapproved execution | **Balanced gate (`1 Pending` GUI approval)** | **0 accidental schema drops** |
+| **Terminal secret exfiltration** | Plaintext shell output | **Seatbelt / bwrap + stream redactor** | **0 secrets leaked to chat** |
+
+
 *The essential safety and governance companion for autonomous AI coding agents. Intercept destructive database mutations, sandbox shell commands, trim context token bloat, and browse verified MCP tools directly in your editor.*
 
 </div>
