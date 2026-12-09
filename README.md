@@ -14,8 +14,12 @@
 
 ### Zero-Friction 30-Second Quickstart
 
+- **Supported Platforms & Editors:** Cursor, Windsurf, VS Code `^1.85.0`, and VSCodium on macOS, Linux, and Windows (`Node.js >= 20` for bundled CLI guardrails).
+- **Install vs Zero-Install Test:** Install from [Open VSX](https://open-vsx.org/extension/ritualdev-lab/ritual-agent-defense) or test the underlying policy stack via `npx -y @ritualdev-lab/agentshield up --dry-run`.
+
 ```bash
 npx -y @ritualdev-lab/agentshield up --dry-run
+# Expected output: [DRY-RUN] AgentShield + DBShield + SkillPrism policy validated (ritual.policy.yaml)
 ```
 
 <p align="center">
