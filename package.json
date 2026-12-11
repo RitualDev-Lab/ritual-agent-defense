@@ -327,6 +327,6 @@
     "@vscode/vsce": "^2.24.0",
     "ovsx": "^0.8.3",
     "tsx": "^4.23.15",
-    "typescript": "^5.3.3"
+    "typescript": "^7.0.2"
   }
 }
