@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   SECRET_DETECTORS,
   generateRedactedMask,
+  mulberry32,
   scanTextForSecrets,
 } from "../src/dlp/secret-patterns.js";
 import {
@@ -41,14 +42,22 @@ test("DLP SecretDetector - Detects /proc/self/environ unauthorized inspection at
   assert.strictEqual(matches[0].id, "PROC_ENVIRON");
 });
 
-test("DLP SecretDetector - Generates valid salt-redacted masks", () => {
+test("DLP SecretDetector - Generates valid salt-redacted masks (deterministic per seed)", () => {
   const mask1 = generateRedactedMask("OPENAI_KEY");
   const mask2 = generateRedactedMask("OPENAI_KEY");
 
   assert.ok(mask1.startsWith("[AGENTSHIELD_REDACTED:OPENAI_KEY:"));
   assert.ok(mask1.endsWith("]"));
-  // Ensure salts are high-entropy and distinct
-  assert.notStrictEqual(mask1, mask2);
+  // Pinned-seed reproducibility: same default seed → identical mask,
+  // so benchmark/test output doesn't churn between runs.
+  assert.strictEqual(mask1, mask2);
+
+  // Caller-supplied RNGs: same seed matches, different seeds differ.
+  const a = generateRedactedMask("OPENAI_KEY", mulberry32(7));
+  const b = generateRedactedMask("OPENAI_KEY", mulberry32(7));
+  const c = generateRedactedMask("OPENAI_KEY", mulberry32(8));
+  assert.strictEqual(a, b);
+  assert.notStrictEqual(a, c);
 });
 
 test("SandboxController - Returns accurate host kernel engine and profile matrix", () => {

@@ -61,7 +61,25 @@ export function scanTextForSecrets(text: string): DetectedSecretMatch[] {
   return matches;
 }
 
-export function generateRedactedMask(detectorId: string): string {
-  const salt = Math.random().toString(36).substring(2, 8);
+/** Mulberry32 PRNG — deterministic per seed, for reproducible benchmarks/tests. */
+export function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Default seed so masks (and any benchmark output embedding them) are reproducible. */
+export const DEFAULT_MASK_SEED = 42;
+
+export function generateRedactedMask(detectorId: string, rng: () => number = mulberry32(DEFAULT_MASK_SEED)): string {
+  const salt = Math.floor(rng() * 36 ** 6)
+    .toString(36)
+    .padStart(6, "0")
+    .substring(0, 6);
   return `[AGENTSHIELD_REDACTED:${detectorId}:${salt}]`;
 }
