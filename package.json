@@ -322,7 +322,7 @@
     "test": "tsx --test \"tests/**/*.test.ts\""
   },
   "devDependencies": {
-    "@types/node": "^20.11.24",
+    "@types/node": "^26.6.11",
     "@types/vscode": "^1.85.0",
     "@vscode/vsce": "^2.24.0",
     "ovsx": "^0.8.3",
