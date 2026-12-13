@@ -324,8 +324,8 @@
   "devDependencies": {
     "@types/node": "^20.11.24",
     "@types/vscode": "^1.85.0",
-    "@vscode/vsce": "^2.24.0",
-    "ovsx": "^0.8.3",
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.5.0",
     "tsx": "^4.23.15",
     "typescript": "^5.3.3"
   }
